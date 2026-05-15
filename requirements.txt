@@ -1,0 +1,2 @@
+# Standart bağımlılık yok — yalnızca Python standart kütüphanesi kullanılır.
+# Tkinter macOS'ta eksikse: brew install python-tk
