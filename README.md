@@ -15,13 +15,9 @@
 
 ## 📸 Ekran Görüntüleri
 
-> Görselleri `docs/images/` klasörüne ekledikten sonra aşağıdaki satırların yorumunu kaldırın.
-
-<!-- 
 ![Ana Ekran](docs/images/screenshot_main.png)
 ![Tarama Ekranı](docs/images/screenshot_scan.png)
 ![Dönüştürme Çıktısı](docs/images/screenshot_output.png)
--->
 
 ---
 
