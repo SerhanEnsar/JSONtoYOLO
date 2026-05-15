@@ -1,4 +1,4 @@
-# JSON → YOLO Dönüştürücü
+# JSON → YOLO Converter
 
 <div align="center">
 
@@ -7,94 +7,94 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Format](https://img.shields.io/badge/Format-Supervisely%20→%20YOLO-orange)
 
-**Supervisely JSON formatındaki annotation dosyalarını tek tıkla YOLOv8/v11 formatına dönüştürün.**
+**Convert Supervisely JSON annotation files to YOLOv8/v11 format with a single click.**
 
 </div>
 
 ---
 
-## 📸 Ekran Görüntüleri
+## 📸 Screenshots
 
-![Ana Ekran](docs/images/screenshot_main.png)
-![Tarama Ekranı](docs/images/screenshot_scan.png)
-![Dönüştürme Çıktısı](docs/images/screenshot_output.png)
-
----
-
-## 🎯 Özellikler
-
-| Özellik | Açıklama |
-|---------|----------|
-| 🖥️ **GUI Arayüz** | Tkinter tabanlı, macOS uyumlu koyu tema |
-| 🔍 **Sınıf Filtresi** | İstediğiniz sınıfları seçip dışarıda bırakın |
-| 📊 **Veri Seti Önizleme** | Etiketli / etiketsiz görüntü sayısını anında görün |
-| ⚡ **Çoklu Format** | `.jpg`, `.jpeg`, `.png`, `.bmp`, `.webp` desteği |
-| 📄 **Otomatik Çıktı** | `classes.txt` ve `dataset.yaml` otomatik oluşturulur |
-| 🧵 **Çok İş Parçacığı** | Dönüştürme arka planda çalışır, arayüz donmaz |
-| 🖥️ **CLI Desteği** | GUI olmadan da çalışır (`convert.py`) |
+![Main Screen](docs/images/screenshot_main.png)
+![Scan Screen](docs/images/screenshot_scan.png)
+![Conversion Output](docs/images/screenshot_output.png)
 
 ---
 
-## 📁 Proje Yapısı
+## 🎯 Features
+
+| Feature | Description |
+|---------|-------------|
+| 🖥️ **GUI Interface** | Dark-themed Tkinter GUI, fully macOS compatible |
+| 🔍 **Class Filter** | Select or exclude specific classes before converting |
+| 📊 **Dataset Preview** | Instantly view labeled / unlabeled image counts |
+| ⚡ **Multi-Format Support** | Handles `.jpg`, `.jpeg`, `.png`, `.bmp`, `.webp` |
+| 📄 **Auto Output Files** | `classes.txt` and `dataset.yaml` are generated automatically |
+| 🧵 **Multithreaded** | Conversion runs in the background — UI stays responsive |
+| 🖥️ **CLI Support** | Works without a GUI via `convert.py` |
+
+---
+
+## 📁 Project Structure
 
 ```
 JSONtoYOLO/
 ├── converter/
-│   ├── __init__.py       # Paket tanımı
-│   └── core.py           # Çekirdek dönüştürme mantığı
+│   ├── __init__.py       # Package definition
+│   └── core.py           # Core conversion logic (GUI-independent)
 ├── docs/
-│   └── images/           # README görselleri (buraya ekleyin)
-├── gui_converter.py      # Tkinter GUI — ana giriş noktası
-├── convert.py            # CLI arayüzü
-├── requirements.txt      # Bağımlılıklar
+│   └── images/           # README screenshots
+├── gui_converter.py      # Tkinter GUI — main entry point
+├── convert.py            # CLI entry point
+├── requirements.txt      # Dependencies
 └── README.md
 ```
 
 ---
 
-## 🚀 Kurulum
+## 🚀 Installation
 
 ```bash
-# Repoyu klonla
-git clone https://github.com/KULLANICI_ADINIZ/JSONtoYOLO.git
+# Clone the repository
+git clone https://github.com/SerhanEnsar/JSONtoYOLO.git
 cd JSONtoYOLO
 
-# (Opsiyonel) Sanal ortam oluştur
+# (Optional) Create a virtual environment
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 
-# Bağımlılıkları yükle
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-> **Not:** Tkinter çoğu Python kurulumunda varsayılan olarak gelir.  
-> macOS'ta eksikse: `brew install python-tk`
+> **Note:** Tkinter is included with most Python installations.  
+> On macOS, if missing: `brew install python-tk`
 
 ---
 
-## 🖥️ Kullanım
+## 🖥️ Usage
 
-### GUI ile (Önerilen)
+### GUI (Recommended)
 
 ```bash
 python gui_converter.py
 ```
 
-1. **Kaynak klasör** seç → `ann/` ve `img/` alt dizinlerini içeren klasör
-2. **Hedef klasör** seç → çıktının kaydedileceği yer
-3. **Veri Setini Tara** → sınıfları ve görüntü istatistiklerini gör
-4. İstediğin sınıfları **işaretle / işareti kaldır**
-5. **Dönüştürmeyi Başlat** → `yolo_dataset/` klasörü oluşturulur
+1. **Select source folder** → the folder containing `ann/` and `img/` subdirectories
+2. **Select output folder** → where the converted dataset will be saved
+3. **Scan Dataset** → view classes and image statistics
+4. **Check / uncheck** the classes you want to include
+5. **Start Conversion** → `yolo_dataset/` folder is created automatically
 
-### CLI ile
+### CLI
 
 ```bash
-python convert.py --path /veri/seti/dizini
+python convert.py --path /path/to/dataset
 ```
 
 ---
 
-## 📂 Beklenen Girdi Yapısı (Supervisely)
+## 📂 Expected Input Structure (Supervisely)
 
 ```
 dataset/
@@ -110,7 +110,7 @@ dataset/
 
 ---
 
-## 📂 Üretilen Çıktı Yapısı (YOLO)
+## 📂 Generated Output Structure (YOLO)
 
 ```
 yolo_dataset/
@@ -121,53 +121,52 @@ yolo_dataset/
 │   ├── image1.txt      # <class_id> <x_center> <y_center> <w> <h>
 │   └── ...
 ├── classes.txt
-└── dataset.yaml        # YOLOv8/v11 eğitim konfigürasyonu
+└── dataset.yaml        # YOLOv8/v11 training configuration
 ```
 
 ---
 
-## 🧪 YOLO Label Formatı
+## 🧪 YOLO Label Format
 
-Her `.txt` dosyasındaki her satır bir nesneyi temsil eder:
+Each line in a `.txt` file represents one object:
 
 ```
 <class_id> <x_center> <y_center> <width> <height>
 ```
 
-Tüm değerler `[0.0, 1.0]` aralığında **normalize** edilmiştir.
+All values are **normalized** to the `[0.0, 1.0]` range.
 
 ---
 
-## ⚙️ Modüler Mimari
+## ⚙️ Modular Architecture
 
 ```
 gui_converter.py   ──imports──▶   converter/core.py
 convert.py (CLI)   ──imports──▶   converter/core.py
 ```
 
-`converter/core.py` modülü GUI bağımlılığından tamamen arındırılmıştır;  
-kendi projelerinizde import ederek kullanabilirsiniz:
+`converter/core.py` is completely independent of any GUI framework and can be imported into your own projects:
 
 ```python
 from converter.core import convert_supervisely_to_yolo
 
 convert_supervisely_to_yolo(
-    dataset_path="/veri/seti",
-    output_path="/cikti",
+    dataset_path="/path/to/dataset",
+    output_path="/path/to/output",
     log_cb=print,
-    included_classes=["kedi", "kopek"],   # None → tümünü dahil et
+    included_classes=["cat", "dog"],  # None → include all classes
 )
 ```
 
 ---
 
-## 📋 Gereksinimler
+## 📋 Requirements
 
 - Python 3.10+
-- Yalnızca standart kütüphane (tkinter, json, shutil, pathlib, threading)
+- Standard library only (tkinter, json, shutil, pathlib, threading)
 
 ---
 
-## 📜 Lisans
+## 📜 License
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+This project is licensed under the [MIT License](LICENSE).
